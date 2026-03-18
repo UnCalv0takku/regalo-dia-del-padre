@@ -1,0 +1,218 @@
+/* Estilos del fondo de la página */
+body.login-body {
+  margin: 0; /* Quita márgenes por defecto */
+  height: 100vh; /* Altura completa de la pantalla */
+
+  /* Fondo degradado oscuro */
+  background: linear-gradient(135deg, #0f0f0f, #1c1c1c);
+
+  /* Centra todo */
+  display: flex;
+  justify-content: center; /* Horizontal */
+  align-items: center; /* Vertical */
+
+  font-family: Arial, sans-serif; /* Fuente */
+  color: white; /* Color texto */
+}
+
+/* Caja donde está el contenido */
+.login-container {
+  text-align: center;
+
+  /* Fondo transparente tipo cristal */
+  background: rgba(255,255,255,0.05);
+
+  padding: 40px; /* Espaciado interno */
+  border-radius: 15px; /* Bordes redondeados */
+
+  /* Sombra */
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+/* Input de contraseña */
+input {
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  margin-top: 15px;
+  width: 200px;
+}
+
+/* Botón */
+button {
+  margin-top: 15px;
+  padding: 10px 20px;
+
+  border: none;
+  border-radius: 8px;
+
+  background-color: #e63946; /* Rojo */
+  color: white;
+
+  cursor: pointer; /* Cambia el cursor */
+
+  transition: 0.3s; /* Animación suave */
+}
+
+/* Efecto al pasar el ratón */
+button:hover {
+  background-color: #ff4d5a;
+}
+
+/* Mensaje de error */
+#error {
+  margin-top: 10px;
+  color: #ff4d5a; /* Rojo */
+}
+
+/* Estilo SOLO para la pantalla de carga */
+body.loading-body {
+  background-color: black; /* Fondo negro */
+  color: #00ff00; /* Texto verde tipo hacker */
+
+  font-family: "Courier New", monospace; /* Fuente tipo terminal */
+
+  margin: 0;
+  height: 100vh; /* Ocupa toda la pantalla */
+
+  /* Centrar contenido */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Caja que simula una consola/terminal */
+.terminal {
+  width: 80%; /* Tamaño adaptable */
+  max-width: 600px;
+
+  border: 2px solid #00ff00; /* Borde verde */
+  padding: 20px;
+
+  /* Efecto brillo */
+  box-shadow: 0 0 20px #00ff00;
+}
+
+/* Texto del terminal */
+#text {
+  font-size: 18px;
+
+  /* Permite que los \n (saltos de línea) funcionen */
+  white-space: pre-line;
+}
+
+/* Contenedor que ocupa toda la pantalla para el confeti */
+#confetti-container {
+  position: fixed; /* siempre en la pantalla */
+  top:0;
+  left:0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* permite seguir pulsando botones */
+  overflow: hidden;
+  z-index: 9999; /* por encima de todo */
+}
+
+/* Cada pieza de confeti */
+.confetti {
+  position: absolute; /* posición libre dentro del contenedor */
+  width: 8px;
+  height: 8px;
+  opacity: 0.9;
+  top: 0; /* empieza desde arriba */
+  animation: fall 3s linear forwards; /* animación de caída */
+}
+
+/* Animación del confeti */
+@keyframes fall {
+  to {
+    transform: translateY(100vh) rotate(360deg); /* cae hasta el fondo y gira */
+  }
+}
+
+/* Estilo de la carta */
+#letter h1 {
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+#letter p {
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+#gif-bottom img {
+  width: 600px;       /* tamaño en PC */
+  max-width: 90%;     /* no desborde en móvil */
+  height: auto;       /* mantiene proporción */
+  border-radius: 10px;
+  display: block;
+  margin: 0 auto;     /* centra horizontalmente */
+}
+
+@media (max-width: 480px) {
+  .terminal {
+    width: 90%;      /* ocupar más ancho disponible */
+    max-width: 100%; /* quitar límite de 600px */
+    padding: 15px;   /* menos padding para móvil */
+  }
+}
+
+@media (max-width: 480px) {
+  #letter h1 {
+    font-size: 20px; /* título más pequeño en móvil */
+  }
+
+  #letter p {
+    font-size: 16px; /* párrafo más pequeño */
+    line-height: 1.4; 
+  }
+}
+
+#collage {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  width: 90%;
+  margin: 20px auto;
+}
+
+@media (max-width: 480px) {
+  #collage {
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 5px;
+  }
+
+  #collage img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+#collage {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  width: 90%;
+  margin: 20px auto;
+}
+
+@media (max-width: 480px) {
+  #collage {
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 5px;
+  }
+
+  #collage img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  button {
+    width: 80%;      /* ancho adaptado a móvil */
+    font-size: 16px; /* más legible en móvil */
+    padding: 12px 0; /* más cómodo de tocar */
+  }
+}

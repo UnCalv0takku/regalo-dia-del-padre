@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Misión para Papá</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="loading-body"> <!-- reutilizamos estilos tipo hacker -->
+
+  <!-- Contenedor principal -->
+  <div class="terminal" id="game-container">
+
+    <!-- Mensaje inicial -->
+    <p id="game-text">¡¡Alerta!! Tienes una misión secreta. Presiona "Comenzar misión" para continuar.</p>
+
+    <!-- Botón de inicio -->
+    <button id="start-btn">Comenzar misión</button>
+
+    <!-- Input para pregunta personal -->
+    <div id="question1" style="display:none;">
+      <p>Pregunta 1: ¿Cuál es el último número que he llevado en una camiseta de fútbol?</p>
+      <input type="text" id="answer1" placeholder="Escribe tu respuesta">
+      <button onclick="checkAnswer1()">Responder</button>
+      <p id="q1-error" style="color:#ff4d5a;"></p>
+    </div>
+
+    <!-- Elección final -->
+    <div id="question2" style="display:none;">
+      <p>Pregunta 2: Mi actor favorito:</p>
+      <button onclick="checkAnswer2(this)" data-correct="false">Robert Downey Jr</button>
+      <button onclick="checkAnswer2(this)" data-correct="true">Jason Statham</button>
+      <button onclick="checkAnswer2(this)" data-correct="false">Leonardo di Caprio</button>
+      <p id="q2-error" style="color:#ff4d5a;"></p>
+    </div>
+
+    <div id="question3" style="display:none;">
+      <p>Pregunta 3: Coche preferido:</p>
+      <input type="text" id="answer3" placeholder="Escribe tu respuesta">
+      <button onclick="checkAnswer3()">Responder</button>
+      <p id="q3-error" style="color:#ff4d5a;"></p>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Botón de inicio
+    const startBtn = document.getElementById("start-btn");
+    const gameText = document.getElementById("game-text");
+    const question1 = document.getElementById("question1");
+
+    startBtn.onclick = () => {
+      // Oculta botón y mensaje inicial
+      startBtn.style.display = "none";
+
+      // Mensaje tipo hacker con efecto máquina de escribir
+      gameText.textContent = "";
+      const lines = [
+        "Iniciando misión...",
+        "Buscando pistas...",
+        "Detectando tu primer desafío..."
+      ];
+      let i = 0;
+      let j = 0;
+
+      function typeLine() {
+        if(i < lines.length) {
+          if(j < lines[i].length) {
+            gameText.textContent += lines[i].charAt(j);
+            j++;
+            setTimeout(typeLine, 40);
+          } else {
+            gameText.textContent += "\n";
+            i++;
+            j = 0;
+            setTimeout(typeLine, 500);
+          }
+        } else {
+          // Terminado → muestra la primera pregunta
+          question1.style.display = "block";
+          gameText.textContent = "Primer desafío desbloqueado:";
+        }
+      }
+
+      typeLine();
+    };
+
+    // Función para comprobar respuesta de la primera pregunta
+    function checkAnswer1() {
+      const answer = document.getElementById("answer1").value.trim().toLowerCase();
+      const error = document.getElementById("q1-error");
+
+      // Respuesta correcta (personalizable)
+      if(answer === "15") {
+        question1.style.display = "none";
+        document.getElementById("question2").style.display = "block";
+        gameText.textContent = "¡Muy bien! Segundo desafío desbloqueado:";
+      } else {
+        error.textContent = "❌ Incorrecto... piensa bien 😏";
+      }
+    }
+
+    // Función para comprobar elección final
+    function checkAnswer2(btn) {
+      const correct = btn.getAttribute("data-correct") === "true";
+      const error = document.getElementById("q2-error");
+
+      if(correct) {
+        question2.style.display = "none";
+        document.getElementById("question3").style.display = "block";
+        gameText.textContent = "¡Muy bien! Último desafío desbloqueado:";
+      } else {
+        error.textContent = "❌ Vamos, tú puedes que no se diga 😉";
+      }
+    }
+
+    function checkAnswer3(btn) {
+      const answer = document.getElementById("answer3").value.trim().toLowerCase();
+      const error = document.getElementById("q3-error");
+
+      // Respuesta correcta (personalizable)
+      if(answer === "seat toledo") {
+        question3.style.display = "none";
+        window.location.href = "final.html";
+      } else {
+        error.textContent = "❌ Me esperaba más después de más de 20 años 😏";
+      }
+    }
+  </script>
+
+</body>
+</html>

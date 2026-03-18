@@ -1,0 +1,38 @@
+<!DOCTYPE html> <!-- Indica que es un documento HTML5 -->
+<html lang="es"> <!-- Idioma en español -->
+
+<head>
+  <meta charset="UTF-8"> <!-- Permite usar tildes y ñ -->
+  <title>Acceso</title> <!-- Título de la pestaña -->
+  
+  <!-- Conecta el archivo de estilos -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<!-- Clase para aplicar estilos específicos -->
+<body class="login-body">
+
+  <!-- Contenedor central -->
+  <div class="login-container">
+    
+    <!-- Título principal -->
+    <h1>Acceso restringido 🔒</h1>
+    
+    <!-- Subtítulo -->
+    <p>Solo para una persona muy especial</p>
+
+    <!-- Input donde se escribe la contraseña -->
+    <input type="password" id="password" placeholder="Introduce la clave">
+
+    <!-- Botón que ejecuta la función checkPassword() -->
+    <button onclick="checkPassword()">Entrar</button>
+
+    <!-- Aquí aparecerá el mensaje de error -->
+    <p id="error"></p>
+
+  </div>
+
+  <!-- Conecta el archivo JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>

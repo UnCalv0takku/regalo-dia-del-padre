@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>¡Feliz Día del Padre!</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="loading-body">
+
+  <!-- Contenedor principal tipo terminal -->
+  <div class="terminal" id="final-container">
+
+    <!-- Carta emotiva -->
+    <div id="letter">
+      <h1>Feliz Día del Padre ❤️</h1>
+      <p>
+        Papá, quiero que sepas que eres el mejor. Gracias por todos los momentos, risas y enseñanzas.
+        Este año quería hacerte algo especial y personal. ¡Espero que te guste!
+      </p>
+    </div>
+
+    <!-- Botón para reproducir audio -->
+    <button id="play-audio-btn">Escuchar mensaje</button>
+    <audio id="audio-message" src="audio/mensaje.mp3"></audio>
+
+    <!-- Botón de sorpresa → redirige a otra página -->
+    <button id="confetti-btn" onclick="window.location.href='fin.html'">¡Sorpresa!</button>
+
+  </div>
+
+  <script>
+    // =========================
+    // AUDIO
+    // =========================
+    const audioBtn = document.getElementById("play-audio-btn");
+    const audio = document.getElementById("audio-message");
+
+    // Reproduce el audio al pulsar
+    audioBtn.onclick = () => {
+      audio.play();
+    };
+
+    // =========================
+    // Ya no generamos confeti aquí
+    // =========================
+    // El confeti y las fotos estarán en fin.html
+  </script>
+
+</body>
+</html>
